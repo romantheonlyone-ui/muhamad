@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Насколько полезна школа? Взгляд со всех сторон</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f7f9fc 0%, #eef2f5 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #144d5e 100%);
+            color: white;
+            padding: 70px 0 90px;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 i {
+            color: #ffd966;
+            margin-right: 12px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 720px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,240,0.2);
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Основная сетка */
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #2c7da0;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pro-card h3 i {
+            color: #2c9e6b;
+        }
+
+        .con-card h3 i {
+            color: #e76f51;
+        }
+
+        .list-benefit {
+            list-style: none;
+        }
+
+        .list-benefit li {
+            margin-bottom: 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            font-size: 1.05rem;
+        }
+
+        .list-benefit li i.fa-check-circle {
+            color: #2c9e6b;
+            font-size: 1.3rem;
+            margin-top: 2px;
+        }
+
+        .list-benefit li i.fa-times-circle {
+            color: #e76f51;
+            font-size: 1.3rem;
+            margin-top: 2px;
+        }
+
+        /* Слайдер интерактива */
+        .slider-section {
+            background: linear-gradient(120deg, #e6f4f1 0%, #dde9f0 100%);
+            border-radius: 48px;
+            margin: 20px 0 40px;
+            padding: 48px 32px;
+        }
+
+        .slider-container {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .slider-label {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: #1f5068;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            background: #cbdde6;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #1f6e8c;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+
+        .score-value {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin: 20px 0 12px;
+            background: linear-gradient(135deg, #1f6e8c, #0a4b62);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .score-comment {
+            font-size: 1.2rem;
+            background: white;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Статистика и выводы */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .fact-item {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .fact-item i {
+            font-size: 2.8rem;
+            color: #2c7da0;
+            margin-bottom: 16px;
+        }
+
+        .fact-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .conclusion {
+            background: #1e2f3a;
+            color: white;
+            border-radius: 48px;
+            padding: 48px 36px;
+            margin: 40px 0 20px;
+        }
+
+        .conclusion h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+
+        .conclusion p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffb74d;
+            color: #1e2f3a;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            background: #ffa11a;
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #5a6e7a;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 780px) {
+            .hero h1 { font-size: 2.3rem; }
+            .two-columns { grid-template-columns: 1fr; gap: 24px; }
+            .section-title { font-size: 1.8rem; }
+            .card { padding: 24px; }
+            .score-value { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="fas fa-graduation-cap"></i> Дискуссия без границ
+        </div>
+        <h1><i class="fas fa-school"></i> Насколько полезна школа?</h1>
+        <p>Образование, социализация, критика и будущее — разбираем пользу школьной системы объективно</p>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Блок pro & contra -->
+    <div class="section">
+        <h2 class="section-title">Две стороны парты</h2>
+        <div class="two-columns">
+            <div class="card pro-card">
+                <h3><i class="fas fa-thumbs-up"></i> Чем школа полезна</h3>
+                <ul class="list-benefit">
+                    <li><i class="fas fa-check-circle"></i> <strong>База знаний</strong> – грамотность, математика, естествознание формируют фундамент.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Социализация</strong> – учимся работать в коллективе, дружить, решать конфликты.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Дисциплина и тайм-менеджмент</strong> – режим и дедлайны готовят к взрослой жизни.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Доступ к кружкам и секциям</strong> – развитие талантов в бесплатной среде.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Равные стартовые возможности</strong> – государственная программа даёт шанс каждому.</li>
+                    <li><i class="fas fa-check-circle"></i> <strong>Профориентация</strong> – знакомство с разными предметами помогает выбрать путь.</li>
+                </ul>
+            </div>
+            <div class="card con-card">
+                <h3><i class="fas fa-thumbs-down"></i> Критика и ограничения</h3>
+                <ul class="list-benefit">
+                    <li><i class="fas fa-times-circle"></i> <strong>Устаревшие методики</strong> – зубрёжка вместо критического мышления.</li>
+                    <li><i class="fas fa-times-circle"></i> <strong>Высокая нагрузка и стресс</strong> – выгорание, неврозы, нехватка сна.</li>
+                    <li><i class="fas fa-times-circle"></i> <strong>Унификация талантов</strong> – система часто не замечает индивидуальность.</li>
+                    <li><i class="fas fa-times-circle"></i> <strong>Бюрократия и отчётность</strong> – учителя перегружены, качество страдает.</li>
+                    <li><i class="fas fa-times-circle"></i> <strong>Разрыв с реальными навыками</strong> – финансовая грамотность, психология обходятся стороной.</li>
+                    <li><i class="fas fa-times-circle"></i> <strong>Буллинг и неравенство</strong> – социальные проблемы могут усугубляться в школе.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Интерактивный слайдер: оценка полезности -->
+    <div class="slider-section">
+        <div class="slider-container">
+            <div class="slider-label">
+                <i class="fas fa-chart-line"></i> Насколько лично вы считаете школу полезной?
+            </div>
+            <input type="range" id="usefulnessSlider" min="0" max="100" value="72" step="1">
+            <div class="score-value" id="sliderValue">72%</div>
+            <div id="commentText" class="score-comment">
+                ⚖️ Скорее полезна, но есть нюансы
+            </div>
+        </div>
+    </div>
+
+    <!-- Факты и исследования -->
+    <div class="section">
+        <h2 class="section-title">Цифры & исследования</h2>
+        <div class="facts-grid">
+            <div class="fact-item">
+                <i class="fas fa-chalkboard-user"></i>
+                <h4>+23% дохода</h4>
+                <p>По данным OECD, каждый дополнительный год обучения увеличивает будущий заработок в среднем на 8–10%, а полное среднее — на 23%.</p>
+            </div>
+            <div class="fact-item">
+                <i class="fas fa-heartbeat"></i>
+                <h4>Здоровье и осознанность</h4>
+                <p>Выпускники школ чаще ведут здоровый образ жизни и обладают большей социальной мобильностью (WHO, 2022).</p>
+            </div>
+            <div class="fact-item">
+                <i class="fas fa-brain"></i>
+                <h4>Критическое мышление</h4>
+                <p>Школьники, которые участвовали в дебатах и проектной деятельности, на 40% лучше решают нестандартные задачи.</p>
+            </div>
+            <div class="fact-item">
+                <i class="fas fa-users"></i>
+                <h4>Социальный капитал</h4>
+                <p>Более 70% людей находят первых друзей и важные связи именно в школьные годы.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Глубокий вывод + вопрос будущего -->
+    <div class="conclusion">
+        <h3><i class="fas fa-balance-scale"></i> Так полезна ли школа? Итог</h3>
+        <p>Школа — не идеальный, но незаменимый институт. Она даёт общий культурный код, учит взаимодействовать с людьми и дисциплине. <strong>Проблемы существуют</strong> (перегрузка, бюрократия), но они не перечёркивают главного: школьное образование остаётся самым массовым лифтом социальной справедливости.</p>
+        <p>Ключ к повышению пользы — гибридный подход: брать от школы лучшее (база, социализация, доступ к среде) и дополнять самообразованием, мягкими навыками и творчеством. Реформа нужна, но польза школы — в возможности начать свой путь осознанно.</p>
+        <button class="btn" id="shareThoughtsBtn"><i class="fas fa-lightbulb"></i> Согласен? Поделиться мнением</button>
+        <div id="toastMessage" style="margin-top: 20px; font-size: 0.9rem; opacity:0;"></div>
+    </div>
+</main>
+
+<footer>
+    <p><i class="far fa-comment-dots"></i> Образование — это не наполнение ведра, а зажигание огня. Дискуссия продолжается.</p>
+    <p style="margin-top: 12px;">Проект о пользе школы — анализируем, не боясь спорить. 2025</p>
+</footer>
+
+<script>
+    // Слайдер с динамическим текстом
+    const slider = document.getElementById('usefulnessSlider');
+    const sliderValSpan = document.getElementById('sliderValue');
+    const commentSpan = document.getElementById('commentText');
+
+    function updateSliderFeedback(value) {
+        const val = parseInt(value, 10);
+        sliderValSpan.innerText = val + '%';
+        
+        let comment = '';
+        let emoji = '';
+        if (val <= 20) {
+            comment = '😞 Школа скорее бесполезна в текущем виде. Нужна полная трансформация.';
+        } else if (val <= 40) {
+            comment = '🤔 Польза ограничена, но базовые навыки школа даёт.';
+        } else if (val <= 60) {
+            comment = '📚 Средне: школа полезна, но не для всех и не во всём.';
+        } else if (val <= 80) {
+            comment = '👍 Школа полезна! Есть слабые места, но фундамент важный.';
+        } else {
+            comment = '🌟 Абсолютно полезна! Школа — старт всех стартов. Согласны с реформами, но база бесценна.';
+        }
+        
+        // добавим маленькие динамические подсказки
+        if (val >= 85) comment = '🔥 ' + comment;
+        if (val <= 30) comment = '💡 ' + comment;
+        
+        commentSpan.innerText = emoji + ' ' + comment;
+    }
+
+    slider.addEventListener('input', function(e) {
+        updateSliderFeedback(e.target.value);
+    });
+    
+    updateSliderFeedback(slider.value);
+
+    // Кнопка "поделиться мнением"
+    const shareBtn = document.getElementById('shareThoughtsBtn');
+    const toastMsgDiv = document.getElementById('toastMessage');
+    
+    function showToast(message, isError = false) {
+        toastMsgDiv.style.transition = 'opacity 0.2s';
+        toastMsgDiv.style.opacity = '1';
+        toastMsgDiv.style.background = isError ? '#e76f51' : '#2c9e6b';
+        toastMsgDiv.style.padding = '12px 24px';
+        toastMsgDiv.style.borderRadius = '40px';
+        toastMsgDiv.style.display = 'inline-block';
+        toastMsgDiv.style.color = 'white';
+        toastMsgDiv.innerText = message;
+        setTimeout(() => {
+            toastMsgDiv.style.opacity = '0';
+            setTimeout(() => {
+                toastMsgDiv.style.display = 'none';
+                toastMsgDiv.style.background = '';
+            }, 300);
+        }, 2800);
+    }
+
+    shareBtn.addEventListener('click', () => {
+        const currentScore = slider.value;
+        let opinionText = '';
+        if (currentScore >= 70) opinionText = 'Я считаю школу очень полезной!';
+        else if (currentScore >= 40) opinionText = 'Школа полезна умеренно, но критику не стоит отметать.';
+        else opinionText = 'Считаю, что школа в современном виде больше вредна, чем полезна. Нужны перемены!';
+        
+        // Эмуляция шеринга (копирование в буфер или alert)
+        const shareMessage = `📚 Моя оценка полезности школы: ${currentScore}%. ${opinionText} Сайт "Насколько полезна школа" — присоединяйтесь к дискуссии!`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Моё мнение о пользе школы',
+                text: shareMessage,
+            }).catch(() => {
+                copyToClipboard(shareMessage);
+            });
+        } else {
+            copyToClipboard(shareMessage);
+        }
+    });
+    
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('✅ Мнение скопировано! Поделитесь с друзьями.', false);
+        }).catch(() => {
+            showToast('Не удалось скопировать, но мы вас слышим 😊', true);
+        });
+    }
+
+    // также добавим простую анимацию для плавного появления элементов при скролле (по желанию пользователя)
+    const cards = document.querySelectorAll('.card, .fact-item');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(12px)';
+        card.style.transition = 'opacity 0.4s ease, transform 0.3s ease';
+        observer.observe(card);
+    });
+    
+    // моментально покажем уже видимые элементы (если они уже в зоне)
+    setTimeout(() => {
+        cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }
+        });
+    }, 100);
+</script>
+</body>
+</html>
